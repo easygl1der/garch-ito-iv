@@ -1,0 +1,269 @@
+\documentclass[]{beamer}
+\usetheme{CambridgeUS}
+\usecolortheme{dolphin}
+\usefonttheme{serif,professionalfonts}
+\usefonttheme{structurebold}
+\usepackage{tikz}
+\usetikzlibrary{cd}
+\usepackage{graphicx,pstricks,listings,stackengine}
+\usepackage{xeCJK,amsfonts,amssymb,bm,amsthm,mathrsfs,latexsym,geometry,fancyhdr,mathtools}
+\usepackage{ctex, hyperref}
+\usepackage[T1]{fontenc}
+% other packages
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{colortbl}
+\usepackage{graphicx,pstricks,listings,stackengine}
+
+% Custom block colors from template
+\definecolor{myblue}{rgb}{0.2, 0.5, 0.8}
+\definecolor{mygreen}{rgb}{0.3, 0.7, 0.3}
+\definecolor{myred}{rgb}{0.8, 0.2, 0.2}
+
+% Block styles from template
+\setbeamercolor{block title}{bg=myblue!80!black, fg=white}
+\setbeamercolor{block body}{bg=myblue!10!white}
+
+% Alert block styles from template
+\setbeamercolor{alertblock title}{bg=myred!80!black, fg=white}
+\setbeamercolor{alertblock body}{bg=myred!10!white}
+
+% Redefine alertblock environment for CambridgeUS theme
+\renewenvironment{alertblock}[1]{%
+  \setbeamercolor{block title}{use=alertblock title,fg=alertblock title.fg,bg=alertblock title.bg}% 
+  \setbeamercolor{block body}{use=alertblock body,fg=alertblock body.fg,bg=alertblock body.bg}% 
+  \begin{block}{#1}}{\end{block}% 
+}
+
+\setbeamercovered{transparent}
+\setbeamertemplate{navigation symbols}{} % Hide navigation symbols
+
+% Chinese font settings from template
+\newcommand{\song}{\CJKfamily{song}}
+\newcommand{\hei}{\CJKfamily{hei}}
+
+% Set fonts
+\setCJKmainfont{Source Han Serif SC}[AutoFakeBold = true, AutoFakeSlant = true]
+\setCJKmonofont{Source Han Sans CN}[AutoFakeBold = true, AutoFakeSlant = true]
+
+% Title page
+\title[GARCH-Itô-IV 模型实证分析]
+{\huge GARCH-Itô-IV 模型实证分析}
+
+\author[大创项目展示]
+{\bf\Large 乐绎华、容嘉、吕孜蒙、肖童仁、李科}
+
+\institute[]
+{{\normalsize 中山大学·数学学院}}
+
+\date[\today]{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}
+    \frametitle{目录}
+    \tableofcontents
+\end{frame}
+
+\section{研究背景与目标}
+
+\begin{frame}
+    \frametitle{研究背景与目标}
+    \begin{block}{研究背景}
+        波动率是衡量金融资产价格波动性的核心指标，对\alert{风险管理}、\alert{资产定价}和\alert{交易策略}至关重要。金融学界已发展出数百种波动率模型，以捕捉其复杂的动态特性。
+    \end{block}
+    
+    \begin{block}{研究目标}
+        本项目旨在复现并检验Yuan et al. (2024) 提出的 \alert{GARCH-Itô-IV 模型}。该模型是第一个在统一框架内整合三类核心波动率信息的模型：
+        \begin{itemize}
+            \item \textbf{低频历史数据} (日线价格)
+            \item \textbf{高频历史数据} (5分钟价格)
+            \item \textbf{期权隐含波动率} (VIX 指数)
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\section{模型与方法}
+
+\begin{frame}
+    \frametitle{核心模型: GARCH-Itô-IV}
+    \begin{alertblock}{模型核心思想}
+        将期权隐含波动率 (IV) 视为\textbf{内生变量}，与资产价格和瞬时波动率共同演化，而不仅仅是一个外部输入。
+    \end{alertblock}
+
+    \begin{block}{离散时间等价形式}
+        模型在离散时间下等价于一个 GARCH-X 模型，其日条件方差 $h_n$ 的动态为：
+        \[
+            h_{n} = \omega^{g} + \gamma h_{n-1} + \beta^{g} Z_{n-1}^{2} + \eta^{g} \mathrm{IV}_{n-1}^{2} + \xi^{g} \mathrm{IV}_{n-2}^{2}
+        \]
+        其中：
+        \begin{itemize}
+            \item $h_{n-1}$ 是前一天的条件方差 (GARCH效应)
+            \item $Z_{n-1}^{2}$ 是前一天的收益率冲击 (ARCH效应)
+            \item $\mathrm{IV}_{n-1}^{2}, \mathrm{IV}_{n-2}^{2}$ 是前两天经变换的\alert{VIX指数} (隐含波动率的预测能力)
+        \end{itemize}
+    \end{block}
+    
+    \begin{block}{估计方法}
+        采用\textbf{准最大似然估计 (QMLE)} 方法，构建包含高频数据和隐含波动率信息的联合似然函数，对模型参数进行数值优化估计。
+    \end{block}
+\end{frame}
+
+\section{数据与实证分析}
+
+\begin{frame}
+    \frametitle{数据准备与处理}
+    我们构建了完整的数据获取和处理流程，以支持模型估计：
+    \begin{itemize}
+        \item \textbf{数据来源}: Polygon API, Alpha Vantage API
+        \item \textbf{标的资产}: S&P 500 指数
+        \item \textbf{时间跨度}: 2019年1月 - 2024年12月 (\alert{1507} 个有效交易日)
+    \end{itemize}
+    
+    \begin{columns}[T]
+        \begin{column}{.5\textwidth}
+            \textbf{三类数据源:}
+            \begin{itemize}
+                \item[LF:] 日线价格 (Daily)
+                \item[HF:] 5分钟K线 (\alert{>30万}条)
+                \item[IV:] VIX等价数据
+            \end{itemize}
+        \end{column}
+        \begin{column}{.5\textwidth}
+            \textbf{关键处理步骤:}
+            \begin{itemize}
+                \item 计算对数收益率
+                \item 计算\alert{多尺度已实现波动率 (MSRV)}
+                \item VIX数据转换: $\mathrm{IV}_i^2 = (\text{VIX}_i)^2 \times 10^{-4}$
+                \item 数据时间对齐
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{实证结果：参数估计}
+    \begin{table}
+        \centering
+        \caption{GARCH-Itô-IV 模型参数估计结果 (训练集: 1054天)}
+        \resizebox{\textwidth}{!}{
+        \begin{tabular}{lrrrrr}
+            \toprule
+            \textbf{参数} & \textbf{估计值} & \textbf{标准误} & \textbf{t-统计量} & \textbf{p-值} & \textbf{显著性} \\
+            \midrule
+            $\omega$ (常数项) & 0.0080 & 0.0108 & 0.741 & 0.295 & \\
+            $\beta$ (ARCH) & 0.0800 & 0.0180 & \alert{4.444} & <0.001 & *** \\
+            $\gamma$ (GARCH) & 0.6800 & 0.0780 & \alert{8.718} & <0.001 & *** \\
+            \rowcolor{yellow!20} $\alpha$ (IV 影响) & \textbf{0.0010} & \textbf{0.0101} & \textbf{0.099} & \textbf{0.889} & \\
+            $\rho$ (IV 持续性) & 0.7200 & 0.0820 & \alert{8.780} & <0.001 & *** \\
+            $a$ (链接参数) & 1.0000 & 0.1100 & \alert{9.091} & <0.001 & *** \\
+            $b$ (链接参数) & 0.0100 & 0.0110 & 0.909 & 0.199 & \\
+            $\sigma_u$ (IV 冲击) & 0.1000 & 0.0200 & \alert{5.000} & <0.001 & *** \\
+            \bottomrule
+        \end{tabular}
+        }
+    \end{table}
+\end{frame}
+
+\begin{frame}
+    \frametitle{实证结果：核心发现}
+    \begin{block}{核心发现}
+        \begin{itemize}
+            \item \alert{\textbf{主要发现}:} 关键参数 $\alpha$ (隐含波动率影响) 在统计上\textbf{不显著} (p-value = 0.889)。
+            \item \textbf{传统效应依旧稳健}: ARCH ($\beta$) 和 GARCH ($\gamma$) 参数均高度显著，说明历史波动信息依然是预测未来波动的核心。
+            \item \textbf{波动率持续性}: $\beta + \gamma = 0.76$，表现出中等强度的波动率持续性，冲击半衰期约为2.5天。
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\section{结论与展望}
+
+\begin{frame}
+    \frametitle{结论与讨论}
+    \begin{alertblock}{核心结论}
+        在2019-2024年的样本期间，对于S&P 500资产，GARCH-Itô-IV模型中的\textbf{期权隐含波动率 (IV) 部分并未提供显著的额外预测能力}。这与原论文使用不同时期、不同资产的结论有所差异。
+    \end{alertblock}
+    
+    \begin{block}{可能的原因分析}
+        \begin{itemize}
+            \item \textbf{数据代理问题}:
+            \begin{itemize}
+                \item 使用VXX数据作为VIX的代理，可能引入噪声。
+                \item 使用S&P 500 指数数据，确保更准确的市场表示。
+            \end{itemize}
+            \item \textbf{样本期间特殊性}: 
+            \begin{itemize}
+                \item 2019-2024年包含了COVID-19疫情、地缘政治冲突等极端市场事件，可能导致历史信息的主导作用增强。
+            \end{itemize}
+            \item \textbf{市场效率}: 
+            \begin{itemize}
+                \item 现代市场的信息传递效率可能更高，隐含波动率的信息优势减弱。
+            \end{itemize}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}
+    \frametitle{项目成果与未来展望}
+    \begin{columns}[T]
+    \begin{column}{.5\textwidth}
+        \begin{block}{项目主要成果}
+            \begin{itemize}
+                \item \textbf{完整的代码实现}:
+                \begin{itemize}
+                    \item 实现了数据获取、预处理、MSRV计算、模型估计和评估的全流程自动化代码框架。
+                \end{itemize}
+                \item \textbf{高质量数据集}:
+                \begin{itemize}
+                    \item 构建了2019-2024年S&P 500资产的多频率、多来源的对齐数据集。
+                \end{itemize}
+                \item \textbf{稳健的实证结果}:
+                \begin{itemize}
+                    \item 提供了GARCH-Itô-IV模型在现代市场环境下的性能基准。
+                \end{itemize}
+            \end{itemize}
+        \end{block}
+    \end{column}
+    \begin{column}{.5\textwidth}
+        \begin{block}{未来研究展望}
+            \begin{itemize}
+                \item \textbf{数据源升级}:
+                \begin{itemize}
+                    \item 采用真实的VIX指数和S\&P 500期货数据进行重新检验。
+                \end{itemize}
+                \item \textbf{模型优化}:
+                \begin{itemize}
+                    \item 实现更先进的数值优化算法 (如BFGS)。
+                    \item 引入时变参数或非线性扩展。
+                \end{itemize}
+                \item \textbf{模型拓展}:
+                \begin{itemize}
+                    \item 引入更多宏观经济变量或市场情绪指标。
+                    \item 结合机器学习方法对模型进行增强。
+                \end{itemize}
+            \end{itemize}
+        \end{block}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}[allowframebreaks]
+    \frametitle{参考文献}
+    \begin{thebibliography}{99}
+        \beamertemplatebookbibitems
+        \bibitem{yuan2024} Yuan H, Zhou Y, Zhang Z, et al. Volatility analysis for the GARCH‐Itô model with option data[J]. Canadian Journal of Statistics, 2024, 52(1): 237-270.
+        \beamertemplatearticlebibitems
+        \bibitem{gilder2020} Gilder D, Tsiaras L. Volatility forecasts embedded in the prices of crude‐oil options[J]. Journal of Futures Markets, 2020, 40(7): 1127-1159.
+        \bibitem{zhang2006} Zhang L, Mykland P A, Aït-Sahalia Y. A tale of two time scales: Determining integrated volatility with noisy high-frequency data[J]. Journal of the American Statistical Association, 2005, 100(472): 1394-1411.
+    \end{thebibliography}
+\end{frame}
+
+\begin{frame}
+    \begin{center}
+        {\Huge\calligra Thanks!}
+    \end{center}
+\end{frame}
+
+\end{document} 

@@ -1,0 +1,4 @@
+\beamer@sectionintoc {1}{研究背景与目标}{3}{0}{1}
+\beamer@sectionintoc {2}{模型与方法}{4}{0}{2}
+\beamer@sectionintoc {3}{数据与实证分析}{5}{0}{3}
+\beamer@sectionintoc {4}{结论与展望}{8}{0}{4}

@@ -1,0 +1,217 @@
+\begin{thebibliography}{}
+
+\bibitem[Admati and Pfleiderer, 1988]{admati1988theory}
+Admati, A.~R. and Pfleiderer, P. (1988).
+\newblock A theory of intraday patterns: Volume and price variability.
+\newblock {\em The Review of Financial Studies}, 1(1):3--40.
+
+\bibitem[A{\"\i}t-Sahalia et~al., 2010]{ait2010high}
+A{\"\i}t-Sahalia, Y., Fan, J., and Xiu, D. (2010).
+\newblock High-frequency covariance estimates with noisy and asynchronous
+  financial data.
+\newblock {\em Journal of the American Statistical Association},
+  105(492):1504--1517.
+
+\bibitem[A{\"\i}t-Sahalia et~al., 2012]{ait2012testing}
+A{\"\i}t-Sahalia, Y., Jacod, J., and Li, J. (2012).
+\newblock Testing for jumps in noisy high frequency data.
+\newblock {\em Journal of Econometrics}, 168(2):207--222.
+
+\bibitem[Ait-Sahalia and Yu, 2009]{ait2008high}
+Ait-Sahalia, Y. and Yu, J. (2009).
+\newblock High frequency market microstructure noise estimates and liquidity
+  measures.
+\newblock {\em Annals of Applied Statistics}, 3(1):422--457.
+
+\bibitem[Andersen et~al., 2007]{andersen2007roughing}
+Andersen, T.~G., Bollerslev, T., and Diebold, F.~X. (2007).
+\newblock Roughing it up: Including jump components in the measurement,
+  modeling, and forecasting of return volatility.
+\newblock {\em The review of economics and statistics}, 89(4):701--720.
+
+\bibitem[Andersen et~al., 2003]{andersen2003modeling}
+Andersen, T.~G., Bollerslev, T., Diebold, F.~X., and Labys, P. (2003).
+\newblock Modeling and forecasting realized volatility.
+\newblock {\em Econometrica}, 71(2):579--625.
+
+\bibitem[Andersen et~al., 1997]{andersen1997intraday}
+Andersen, T.~G., Bollerslev, T., et~al. (1997).
+\newblock Intraday periodicity and volatility persistence in financial markets.
+\newblock {\em Journal of empirical finance}, 4(2-3):115--158.
+
+\bibitem[Andersen et~al., 2019]{andersen2019time}
+Andersen, T.~G., Thyrsgaard, M., and Todorov, V. (2019).
+\newblock Time-varying periodicity in intraday volatility.
+\newblock {\em Journal of the American Statistical Association},
+  114(528):1695--1707.
+
+\bibitem[Barndorff-Nielsen et~al., 2008]{barndorff2008designing}
+Barndorff-Nielsen, O.~E., Hansen, P.~R., Lunde, A., and Shephard, N. (2008).
+\newblock Designing realized kernels to measure the ex post variation of equity
+  prices in the presence of noise.
+\newblock {\em Econometrica}, 76(6):1481--1536.
+
+\bibitem[Barndorff-Nielsen and Shephard, 2006]{barndorff2006econometrics}
+Barndorff-Nielsen, O.~E. and Shephard, N. (2006).
+\newblock Econometrics of testing for jumps in financial economics using
+  bipower variation.
+\newblock {\em Journal of financial Econometrics}, 4(1):1--30.
+
+\bibitem[Black and Scholes, 1973]{black1973pricing}
+Black, F. and Scholes, M. (1973).
+\newblock The pricing of options and corporate liabilities.
+\newblock {\em Journal of political economy}, 81(3):637--654.
+
+\bibitem[Bollerslev, 1986]{bollerslev1986generalized}
+Bollerslev, T. (1986).
+\newblock Generalized autoregressive conditional heteroskedasticity.
+\newblock {\em Journal of econometrics}, 31(3):307--327.
+
+\bibitem[Brockwell and Davis, 2016]{brockwell2016introduction}
+Brockwell, P.~J. and Davis, R.~A. (2016).
+\newblock {\em Introduction to time series and forecasting}.
+\newblock {S}pringer.
+
+\bibitem[Christensen et~al., 2010]{christensen2010pre}
+Christensen, K., Kinnebrock, S., and Podolskij, M. (2010).
+\newblock Pre-averaging estimators of the ex-post covariance matrix in noisy
+  diffusion models with non-synchronous data.
+\newblock {\em Journal of Econometrics}, 159(1):116--133.
+
+\bibitem[Corsi et~al., 2010]{corsi2010threshold}
+Corsi, F., Pirino, D., and Reno, R. (2010).
+\newblock Threshold bipower variation and the impact of jumps on volatility
+  forecasting.
+\newblock {\em Journal of Econometrics}, 159(2):276--288.
+
+\bibitem[Davies and Tauchen, 2018]{davies2018data}
+Davies, R. and Tauchen, G. (2018).
+\newblock Data-driven jump detection thresholds for application in jump
+  regressions.
+\newblock {\em Econometrics}, 6(2):16.
+
+\bibitem[Engle, 1982]{engle1982autoregressive}
+Engle, R.~F. (1982).
+\newblock Autoregressive conditional heteroscedasticity with estimates of the
+  variance of united kingdom inflation.
+\newblock {\em Econometrica}, 50(4):987--1007.
+
+\bibitem[Engle and Gallo, 2006]{engle2006multiple}
+Engle, R.~F. and Gallo, G.~M. (2006).
+\newblock A multiple indicators model for volatility using intra-daily data.
+\newblock {\em Journal of Econometrics}, 131(1--2):3--27.
+
+\bibitem[Fan and Kim, 2018]{fan2018robust}
+Fan, J. and Kim, D. (2018).
+\newblock Robust high-dimensional volatility matrix estimation for
+  high-frequency factor model.
+\newblock {\em Journal of the American Statistical Association},
+  113(523):1268--1283.
+
+\bibitem[Fan and Wang, 2007]{fan2007multi}
+Fan, J. and Wang, Y. (2007).
+\newblock Multi-scale jump and volatility analysis for high-frequency financial
+  data.
+\newblock {\em Journal of the American Statistical Association},
+  102(480):1349--1362.
+
+\bibitem[Hansen et~al., 2012]{hansen2012realized}
+Hansen, P.~R., Huang, Z., and Shek, H.~H. (2012).
+\newblock Realized garch: a joint model for returns and realized measures of
+  volatility.
+\newblock {\em Journal of Applied Econometrics}, 27(6):877--906.
+
+\bibitem[Hong and Wang, 2000]{hong2000trading}
+Hong, H. and Wang, J. (2000).
+\newblock Trading and returns under periodic market closures.
+\newblock {\em The Journal of Finance}, 55(1):297--354.
+
+\bibitem[Jacod et~al., 2009]{jacod2009microstructure}
+Jacod, J., Li, Y., Mykland, P.~A., Podolskij, M., and Vetter, M. (2009).
+\newblock Microstructure noise in the continuous case: the pre-averaging
+  approach.
+\newblock {\em Stochastic processes and their applications}, 119(7):2249--2276.
+
+\bibitem[Kim and Wang, 2016]{kim2016unified}
+Kim, D. and Wang, Y. (2016).
+\newblock Unified discrete-time and continuous-time models and statistical
+  inferences for merged low-frequency and high-frequency financial data.
+\newblock {\em Journal of Econometrics}, 194(2):220--230.
+
+\bibitem[Kim et~al., 2016]{kim2016asymptotic}
+Kim, D., Wang, Y., and Zou, J. (2016).
+\newblock Asymptotic theory for large volatility matrix estimation based on
+  high-frequency financial data.
+\newblock {\em Stochastic Processes and their Applications},
+  126(11):3527--3577.
+
+\bibitem[Kl{\"u}ppelberg et~al., 2004]{kluppelberg2004continuous}
+Kl{\"u}ppelberg, C., Lindner, A., and Maller, R. (2004).
+\newblock A continuous-time garch process driven by a l{\'e}vy process:
+  stationarity and second-order behaviour.
+\newblock {\em Journal of Applied Probability}, 41(3):601--622.
+
+\bibitem[Mancini, 2004]{mancini2004estimation}
+Mancini, C. (2004).
+\newblock Estimation of the characteristics of the jumps of a general
+  poisson-diffusion model.
+\newblock {\em Scandinavian Actuarial Journal}, 2004(1):42--52.
+
+\bibitem[Shephard and Sheppard, 2010]{shephard2010realising}
+Shephard, N. and Sheppard, K. (2010).
+\newblock Realising the future: forecasting with high-frequency-based
+  volatility (heavy) models.
+\newblock {\em Journal of Applied Econometrics}, 25(2):197--231.
+
+\bibitem[Todorov, 2009]{todorov2009estimation}
+Todorov, V. (2009).
+\newblock Estimation of continuous-time stochastic volatility models with jumps
+  using high-frequency data.
+\newblock {\em Journal of Econometrics}, 148(2):131--148.
+
+\bibitem[Todorov, 2011]{todorov2011econometric}
+Todorov, V. (2011).
+\newblock Econometric analysis of jump-driven stochastic volatility models.
+\newblock {\em Journal of Econometrics}, 160(1):12--21.
+
+\bibitem[Todorov, 2019]{todorov2019nonparametric}
+Todorov, V. (2019).
+\newblock Nonparametric spot volatility from options.
+\newblock {\em The Annals of Applied Probability}, 29(6):3590--3636.
+
+\bibitem[Wang, 2002]{wang2002asymptotic}
+Wang, Y. (2002).
+\newblock Asymptotic nonequivalence of garch models and diffusions.
+\newblock {\em The Annals of Statistics}, 30(3):754--783.
+
+\bibitem[Xiu, 2010]{xiu2010quasi}
+Xiu, D. (2010).
+\newblock Quasi-maximum likelihood estimation of volatility with high frequency
+  data.
+\newblock {\em Journal of Econometrics}, 159(1):235--250.
+
+\bibitem[Zhang, 2006]{zhang2006efficient}
+Zhang, L. (2006).
+\newblock Efficient estimation of stochastic volatility using noisy
+  observations: A multi-scale approach.
+\newblock {\em Bernoulli}, 12(6):1019--1043.
+
+\bibitem[Zhang, 2011]{zhang2011estimating}
+Zhang, L. (2011).
+\newblock Estimating covariation: Epps effect, microstructure noise.
+\newblock {\em Journal of Econometrics}, 160(1):33--47.
+
+\bibitem[Zhang et~al., 2005]{zhang2005tale}
+Zhang, L., Mykland, P.~A., and A{\"\i}t-Sahalia, Y. (2005).
+\newblock A tale of two time scales: Determining integrated volatility with
+  noisy high-frequency data.
+\newblock {\em Journal of the American Statistical Association},
+  100(472):1394--1411.
+
+\bibitem[Zhang et~al., 2016]{zhang2016jump}
+Zhang, X., Kim, D., and Wang, Y. (2016).
+\newblock Jump variation estimation with noisy high frequency financial data
+  via wavelets.
+\newblock {\em Econometrics}, 4(3):34.
+
+\end{thebibliography}

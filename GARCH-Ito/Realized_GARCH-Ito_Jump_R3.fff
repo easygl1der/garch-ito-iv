@@ -1,0 +1,26 @@
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{forecast.pdf}
+\caption{The log mean squared prediction errors (MSPEs) of the realized GARCH volatility predictors $h_i(\theta)$, the GARCH volatility predictors $h_{i0}(\theta_0)$ and the benchmark jump-adjusted MSRV predictors $RV_{i-1}$ against $m$ for the different $n$ choices.
+\label{Figure: forecast}}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[scale=0.8]{acf.pdf}
+\caption{Auto-correlation function (ACF) and cross-correlation function (CCF) plots \citep{brockwell2016introduction} for the time series of the daily jump-adjusted MSRV (RV) estimators, the daily jump variation (JV) estimators and the daily nonparametric volatility (NV) estimators with option data. \label{Figure: ACF}}
+\end{figure}
+\efloatseparator
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{GARCH.pdf}
+\vspace*{-30pt}
+\caption{Daily volatility estimates with 1) RV: jump-adjusted MSRV estimates $\sqrt{RV_i}$;
+2) NV: option-based nonparametric volatility estimates: $\sqrt{NV_i}$;
+3) GH: realized GARCH volatility estimates $\sqrt{\hat{h}_i(\hat{\theta}^{GH})}$ with the QMLE-HL;
+4) GHO: realized GARCH volatility estimates $\sqrt{\hat{h}_i(\hat{\theta}^{GHO})}$ with the QMLE-HLO;
+5) GH\_0: GARCH volatility estimates $\sqrt{h_{i0}(\hat{\theta}_0^{GH})}$ given the unified GARCH-It\^{o} model.
+\label{Figure: Estimated Volatility}}
+\end{figure}
